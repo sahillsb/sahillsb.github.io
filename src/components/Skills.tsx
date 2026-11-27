@@ -19,7 +19,7 @@ type Cat = 'core'|'engine'|'tools'|'design'|'systems';
 
 const NODES: N[] = [
   // Core
-  { id:'core',    label:'SAHIL.GD',    desc:'Game Designer · 3 yrs · 4 shipped',
+  { id:'core',    label:'SAHIL.GD',    desc:'Game Designer · 3+ yrs · 4 shipped',
     Icon:Gamepad2, cat:'core',    lv:0, x:450, y:360, r:54 },
 
   // ── Engine (top) ── 3 symmetric leaf nodes off the root ──────────────────

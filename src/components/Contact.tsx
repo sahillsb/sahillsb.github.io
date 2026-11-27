@@ -112,7 +112,7 @@ const Contact = () => {
         >
           <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
           <span className="text-slate-400 text-xs font-black uppercase tracking-widest">
-            Currently open to full-time & freelance opportunities
+            Always happy to talk game design
           </span>
         </motion.div>
       </div>

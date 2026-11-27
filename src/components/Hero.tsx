@@ -38,7 +38,7 @@ const Hero = () => {
           </h1>
 
           <p className="max-w-xl text-xl text-slate-400 mb-12 leading-relaxed font-medium">
-            Crafting worlds that pull you in. Three years shipping real titles across Mobile, PC, and VR — from tactical shooters to immersive metaverses.
+            Crafting worlds that pull you in. Over three years shipping real titles across Mobile, PC, and VR — from tactical shooters to immersive metaverses.
           </p>
 
           <div className="flex flex-wrap gap-6">

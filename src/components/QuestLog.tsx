@@ -4,11 +4,19 @@ import { CheckCircle2, Circle, Flag, Star } from 'lucide-react';
 const quests = [
   {
     type: 'Main Quest',
-    title: 'Junior Game Designer @ Dot9 Games',
-    date: 'Dec 2023 – Present',
-    description: 'Working on FAUG Domination — handling level progression, game balancing, mechanics design, and research. Also responsible for weapon systems, weapon skins, and accessories pipeline, plus Playfab backend integration.',
+    title: 'Junior Game Designer @ RedLine Games',
+    date: 'Nov 2026 – Present',
+    description: 'Working on hybrid-casual puzzle games — handling ideation, brainstorming, pitching, prototyping, and production.',
     icon: <Star className="text-yellow-500" />,
     status: 'In Progress',
+  },
+  {
+    type: 'Main Quest',
+    title: 'Junior Game Designer @ Dot9 Games',
+    date: 'Dec 2023 – Oct 2026',
+    description: 'Worked on FAUG Domination — handled level progression, game balancing, mechanics design, and research. Was also responsible for the weapon systems, weapon skins, and accessories pipeline, plus Playfab backend integration.',
+    icon: <CheckCircle2 className="text-green-500" />,
+    status: 'Completed',
   },
   {
     type: 'Main Quest',

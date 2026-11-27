@@ -4,11 +4,12 @@ import { Gamepad2, Layers, Zap, Target } from 'lucide-react';
 const stats = [
   { label: 'Years Experience', value: '3+' },
   { label: 'Shipped Titles',   value: '4'  },
-  { label: 'Studio Roles',     value: '2'  },
+  { label: 'Studio Roles',     value: '3'  },
   { label: 'Platforms',        value: '3'  },
 ];
 
 const interests = [
+  { icon: <Target size={14} />,   text: 'Hybrid-casual puzzle design & core loops' },
   { icon: <Gamepad2 size={14} />, text: 'Competitive multiplayer design & live ops' },
   { icon: <Layers size={14} />,   text: 'VR/XR spatial mechanics & immersion' },
   { icon: <Zap size={14} />,      text: 'Game economy & reward loop architecture' },
@@ -48,13 +49,13 @@ const About = () => {
             {/* Bio box */}
             <div className="border border-indigo-500/50 bg-slate-900/40 rounded-sm p-6 space-y-4">
               <p className="text-slate-200 text-base leading-relaxed">
-                Myself Sahil Bapardekar — a Game Designer from Mumbai with 3+ years of experience building games that actually ship. My work spans competitive multiplayer FPS design, government-commissioned VR experiences, and experimental web3 gaming.
+                Myself Sahil Bapardekar — a Game Designer from Mumbai with 3+ years of experience building games that actually ship. My work spans hybrid-casual puzzle games, competitive multiplayer FPS design, government-commissioned VR experiences, and experimental web3 gaming.
               </p>
               <p className="text-slate-400 text-sm leading-relaxed">
                 I believe in the feel-first principle: every mechanic should be satisfying before it's balanced, intuitive before it's deep. I spend as much time studying what makes great games great as I do designing them — from the Spelunky rope to the Dark Souls bonfire, design lives in the details.
               </p>
               <p className="text-slate-400 text-sm leading-relaxed">
-                Currently at Dot9 Games working on FAU-G Domination — handling weapon systems, level progression, balancing, and Playfab backend. When I'm not at the desk, I'm prototyping side projects that push my limits as a designer.
+                Currently at RedLine Games working on hybrid-casual puzzle games — ideation, brainstorming, pitching, prototyping, and production. Before that, I spent nearly three years at Dot9 Games, where my work on FAU-G Domination covered weapon systems, level progression, balancing, and Playfab backend. When I'm not at the desk, I'm prototyping side projects that push my limits as a designer.
               </p>
             </div>
 
