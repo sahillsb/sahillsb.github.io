@@ -14,7 +14,7 @@ const quests = [
     type: 'Main Quest',
     title: 'Junior Game Designer @ Dot9 Games',
     date: 'Dec 2023 – Oct 2026',
-    description: 'Worked on FAUG Domination — handled level progression, game balancing, mechanics design, and research. Was also responsible for the weapon systems, weapon skins, and accessories pipeline, plus Playfab backend integration.',
+    description: 'Worked on FAUG Domination — handled level progression, game balancing, mechanics design, and research. Was also responsible for the weapon systems, weapon skins, and accessories pipeline, plus Playfab backend integration. On Hanuman Ansh: Bajrangbali Run, wrote the elevator pitch and main GDD, handled level design, and built editor-only tools.',
     icon: <CheckCircle2 className="text-green-500" />,
     status: 'Completed',
   },

@@ -150,7 +150,7 @@ const Hero = () => {
                   </div>
                   <div>
                     <p className="text-[9px] text-slate-500 uppercase font-black tracking-widest">Achievements</p>
-                    <p className="text-white text-xs font-bold uppercase tracking-tighter">4 Shipped Titles</p>
+                    <p className="text-white text-xs font-bold uppercase tracking-tighter">5 Shipped Titles</p>
                   </div>
                 </div>
                 <div className="bg-purple-600/5 border border-purple-500/20 p-4 rounded-sm flex items-center gap-4 group hover:bg-purple-600/10 transition-all">

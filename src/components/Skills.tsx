@@ -19,13 +19,13 @@ type Cat = 'core'|'engine'|'tools'|'design'|'systems';
 
 const NODES: N[] = [
   // Core
-  { id:'core',    label:'SAHIL.GD',    desc:'Game Designer · 3+ yrs · 4 shipped',
+  { id:'core',    label:'SAHIL.GD',    desc:'Game Designer · 3+ yrs · 5 shipped',
     Icon:Gamepad2, cat:'core',    lv:0, x:450, y:360, r:54 },
 
   // ── Engine (top) ── 3 symmetric leaf nodes off the root ──────────────────
   { id:'eng',     label:'Engines',     desc:'Game engine expertise',
     Icon:Box,      cat:'engine',  lv:1, x:450, y:210, r:36, pid:'core'   },
-  { id:'unity',   label:'Unity 3D',    desc:'Primary engine · 4 shipped titles',
+  { id:'unity',   label:'Unity 3D',    desc:'Primary engine · 5 shipped titles',
     Icon:Box,      cat:'engine',  lv:2, x:330, y:78,  r:28, pid:'eng'    },
   { id:'csharp',  label:'C#',          desc:'Gameplay scripting & tools',
     Icon:Code2,    cat:'engine',  lv:2, x:450, y:46,  r:28, pid:'eng'    },

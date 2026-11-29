@@ -40,6 +40,42 @@ const projects = [
     fallback: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000',
   },
   {
+    key: 'hanumanansh',
+    title: 'Hanuman Ansh: Bajrangbali Run',
+    subtitle: 'DEVOTIONAL ENDLESS RUNNER WITH DIVINE SIDDHI POWER-UPS',
+    category: 'Endless Runner',
+    badge: 'Shipped' as const,
+    studio: 'Dot9 Games',
+    genre: 'Casual / Endless Runner',
+    platform: 'Android',
+    engine: 'Unity',
+    description: 'An endless runner inspired by the life of Neem Karoli Baba and the film Hanuman Ansh. As Maya, a formless darkness, spreads across the land, players run as Maharaj ji or his wife through sacred worlds — dodging obstacles, collecting Ram beads, and serving devotees along the way.',
+    highlights: [
+      'Live on Google Play, published by Dot9 Games',
+      'Inspired by the life of Neem Karoli Baba and the film Hanuman Ansh',
+      'Seva Lane — collect kadi chawal to open a lane where you serve waiting devotees',
+    ],
+    contributions: [
+      'Wrote the elevator pitch',
+      'Authored the main Game Design Document (GDD)',
+      'Level design',
+      'Built editor-only tools for level building, object placement, and testing checks',
+    ],
+    features: [
+      'Swipe to switch lanes, jump, and slide',
+      'Four Siddhi power-ups: Mahima, Laghima, Prapti, and Vashitva',
+      'Kavach shield — double-tap to survive one deadly impact',
+      'Missions, daily login rewards, leaderboard, and unlockable outfits',
+    ],
+    tags: ['Unity', 'Level Design', 'GDD', 'Editor Tools'],
+    playUrl: 'https://play.google.com/store/apps/details?id=com.dotnine.runoffaith&pcampaignid=web_share',
+    caseStudy: '',
+    images: ['HanumanAnsh_1.jpg', 'HanumanAnsh_2.jpg', 'HanumanAnsh_3.jpg', 'HanumanAnsh_4.jpg', 'HanumanAnsh_5.mp4'],
+    // Portrait screenshots: shift the card/banner crop up so the face stays in frame
+    imagePosition: 'center 40%',
+    fallback: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000',
+  },
+  {
     key: 'breach',
     title: 'Breach',
     subtitle: 'FAST-PACED ARCADE PLATFORMER WITH CHAINED DOUBLE JUMPS',
@@ -469,6 +505,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                     alt={project.title}
                     onError={onImgErr(project.fallback)}
                     className="w-full h-full object-cover"
+                    style={{ objectPosition: project.imagePosition }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 pointer-events-none" />
                   <div className="absolute bottom-0 left-0 p-6">
@@ -745,6 +782,7 @@ const Projects = () => {
                   onError={onImgErr(project.fallback)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100"
                   loading="lazy"
+                  style={{ objectPosition: project.imagePosition }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
                 <div className="absolute top-3 left-3 flex gap-1.5">

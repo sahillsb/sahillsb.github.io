@@ -3,7 +3,7 @@ import { Gamepad2, Layers, Zap, Target } from 'lucide-react';
 
 const stats = [
   { label: 'Years Experience', value: '3+' },
-  { label: 'Shipped Titles',   value: '4'  },
+  { label: 'Shipped Titles',   value: '5'  },
   { label: 'Studio Roles',     value: '3'  },
   { label: 'Platforms',        value: '3'  },
 ];
