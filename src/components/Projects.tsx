@@ -70,9 +70,9 @@ const projects = [
     tags: ['Unity', 'Level Design', 'GDD', 'Editor Tools'],
     playUrl: 'https://play.google.com/store/apps/details?id=com.dotnine.runoffaith&pcampaignid=web_share',
     caseStudy: '',
-    images: ['HanumanAnsh_1.jpg', 'HanumanAnsh_2.jpg', 'HanumanAnsh_3.jpg', 'HanumanAnsh_4.jpg', 'HanumanAnsh_5.mp4'],
-    // Portrait screenshots: shift the card/banner crop up so the face stays in frame
-    imagePosition: 'center 40%',
+    images: ['HanumanAnsh_Logo_wide.jpg', 'HanumanAnsh_1.jpg', 'HanumanAnsh_2.jpg', 'HanumanAnsh_3.jpg', 'HanumanAnsh_4.jpg', 'HanumanAnsh_5.mp4'],
+    // Crop from the top so the popup banner (shorter than the card) keeps the face in frame
+    imagePosition: 'center top',
     fallback: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000',
   },
   {
