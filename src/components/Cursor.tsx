@@ -11,9 +11,6 @@ const isPointer = (el: Element | null, depth = 0): boolean => {
 };
 
 export default function Cursor() {
-  // Don't render on touch/coarse-pointer devices — divs would sit at 0,0 otherwise
-  if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return null;
-
   const dotRef  = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const mouse   = useRef({ x: -300, y: -300 });
@@ -76,6 +73,10 @@ export default function Cursor() {
       cancelAnimationFrame(raf);
     };
   }, []);
+
+  // Don't render on touch/coarse-pointer devices — divs would sit at 0,0 otherwise.
+  // (Checked after the hooks, so their order never changes between renders.)
+  if (!window.matchMedia('(pointer: fine)').matches) return null;
 
   return (
     <>

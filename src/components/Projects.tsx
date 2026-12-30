@@ -2,6 +2,7 @@ import { useState, useEffect, type SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Play, Lock, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useDialog } from '../utils/useDialog';
 
 const projects = [
   // ── Professional ─────────────────────────────────────────────────────────
@@ -428,7 +429,7 @@ const MediaThumb = ({ src, fallback, className }: { src: string; fallback: strin
 
 const Bullet = ({ text }: { text: string }) => (
   <li className="flex items-start gap-3 text-sm text-white/90">
-    <span className="w-2 h-2 mt-[5px] bg-cyan-400 flex-shrink-0" />
+    <span className="w-2 h-2 mt-[5px] bg-indigo-400 flex-shrink-0" />
     {text}
   </li>
 );
@@ -450,29 +451,17 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
     setFsIdx(i => i === null ? 0 : (i + 1) % imgs.length);
   };
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    };
-  }, []);
+  useDialog(() => (fsIdx !== null ? setFsIdx(null) : onClose()));
 
   useEffect(() => {
+    if (fsIdx === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (fsIdx !== null) { setFsIdx(null); }
-        else { onClose(); }
-        return;
-      }
-      if (fsIdx === null) return;
       if (e.key === 'ArrowLeft')  setFsIdx(i => i === null ? null : (i - 1 + imgs.length) % imgs.length);
       if (e.key === 'ArrowRight') setFsIdx(i => i === null ? null : (i + 1) % imgs.length);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [fsIdx, imgs.length, onClose]);
+  }, [fsIdx, imgs.length]);
 
   return createPortal(
     <>
@@ -527,35 +516,35 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                 <div className="p-6 md:p-8 space-y-7">
 
                   <section>
-                    <h3 className="text-base font-black uppercase text-cyan-400 tracking-wider mb-3">About the Game</h3>
+                    <h3 className="text-base font-black uppercase text-indigo-400 tracking-wider mb-3">About the Game</h3>
                     <p className="text-slate-300 text-sm leading-relaxed">{project.description}</p>
                   </section>
 
                   <section>
-                    <h3 className="text-base font-black uppercase text-cyan-400 tracking-wider mb-3">Project Details</h3>
+                    <h3 className="text-base font-black uppercase text-indigo-400 tracking-wider mb-3">Project Details</h3>
                     <ul className="space-y-2.5">
                       {project.studio && (
                         <li className="flex items-start gap-3 text-sm">
-                          <span className="w-2 h-2 mt-[5px] bg-cyan-400 flex-shrink-0" />
+                          <span className="w-2 h-2 mt-[5px] bg-indigo-400 flex-shrink-0" />
                           <span><strong className="text-white">Studio:</strong>{' '}
                             <span className="text-slate-300">{project.studio}</span></span>
                         </li>
                       )}
                       <li className="flex items-start gap-3 text-sm">
-                        <span className="w-2 h-2 mt-[5px] bg-cyan-400 flex-shrink-0" />
+                        <span className="w-2 h-2 mt-[5px] bg-indigo-400 flex-shrink-0" />
                         <span><strong className="text-white">Genre:</strong>{' '}
                           <span className="text-slate-300">{project.genre}</span></span>
                       </li>
                       {project.platform && project.platform !== '–' && (
                         <li className="flex items-start gap-3 text-sm">
-                          <span className="w-2 h-2 mt-[5px] bg-cyan-400 flex-shrink-0" />
+                          <span className="w-2 h-2 mt-[5px] bg-indigo-400 flex-shrink-0" />
                           <span><strong className="text-white">Platform:</strong>{' '}
                             <span className="text-slate-300">{project.platform}</span></span>
                         </li>
                       )}
                       {project.engine && project.engine !== '–' && (
                         <li className="flex items-start gap-3 text-sm">
-                          <span className="w-2 h-2 mt-[5px] bg-cyan-400 flex-shrink-0" />
+                          <span className="w-2 h-2 mt-[5px] bg-indigo-400 flex-shrink-0" />
                           <span><strong className="text-white">Engine:</strong>{' '}
                             <span className="text-slate-300">{project.engine}</span></span>
                         </li>
@@ -565,7 +554,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
 
                   {project.highlights.length > 0 && (
                     <section>
-                      <h3 className="text-base font-black uppercase text-cyan-400 tracking-wider mb-3">Project Highlights</h3>
+                      <h3 className="text-base font-black uppercase text-indigo-400 tracking-wider mb-3">Project Highlights</h3>
                       <ul className="space-y-2.5">
                         {project.highlights.map((h, i) => <Bullet key={i} text={h} />)}
                       </ul>
@@ -574,7 +563,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
 
                   {project.contributions.length > 0 && (
                     <section>
-                      <h3 className="text-base font-black uppercase text-cyan-400 tracking-wider mb-3">My Contributions</h3>
+                      <h3 className="text-base font-black uppercase text-indigo-400 tracking-wider mb-3">My Contributions</h3>
                       <ul className="space-y-2.5">
                         {project.contributions.map((c, i) => <Bullet key={i} text={c} />)}
                       </ul>
@@ -583,7 +572,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
 
                   {project.features.length > 0 && (
                     <section>
-                      <h3 className="text-base font-black uppercase text-cyan-400 tracking-wider mb-3">Features</h3>
+                      <h3 className="text-base font-black uppercase text-indigo-400 tracking-wider mb-3">Features</h3>
                       <ul className="space-y-2.5">
                         {project.features.map((f, i) => <Bullet key={i} text={f} />)}
                       </ul>
@@ -618,7 +607,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                   <div className="flex gap-3 flex-wrap pb-2">
                     {isActive(project.playUrl) ? (
                       <a href={project.playUrl} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs uppercase tracking-widest transition-colors rounded-sm">
+                        className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-ink font-black text-xs uppercase tracking-widest transition-colors rounded-sm">
                         <Play size={12} className="fill-current" /> Play / Download
                       </a>
                     ) : (
@@ -786,7 +775,7 @@ const Projects = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
                 <div className="absolute top-3 left-3 flex gap-1.5">
-                  <span className="px-2 py-0.5 bg-indigo-600 text-[9px] font-black uppercase tracking-widest text-white rounded-sm">
+                  <span className="px-2 py-0.5 bg-indigo-600 text-[9px] font-black uppercase tracking-widest text-ink rounded-sm">
                     {project.category}
                   </span>
                 </div>
@@ -801,7 +790,7 @@ const Projects = () => {
                   </div>
                 )}
                 <div className="absolute inset-0 bg-indigo-600/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <span className="px-4 py-2 bg-indigo-600 text-white text-xs font-black uppercase tracking-widest">
+                  <span className="px-4 py-2 bg-indigo-600 text-ink text-xs font-black uppercase tracking-widest">
                     View Gallery
                   </span>
                 </div>

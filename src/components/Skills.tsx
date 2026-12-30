@@ -66,7 +66,7 @@ const NODES: N[] = [
 const MAP = Object.fromEntries(NODES.map(n => [n.id, n]));
 
 const C: Record<Cat, { border:string; text:string; glow:string; line:string }> = {
-  core:    { border:'#6366f1', text:'#a5b4fc', glow:'rgba(99,102,241,0.6)',   line:'#6366f1' },
+  core:    { border:'#e4fc03', text:'#f0fe80', glow:'rgba(228,252,3,0.45)',  line:'#e4fc03' },
   engine:  { border:'#3b82f6', text:'#93c5fd', glow:'rgba(59,130,246,0.45)',  line:'#3b82f6' },
   tools:   { border:'#10b981', text:'#6ee7b7', glow:'rgba(16,185,129,0.45)',  line:'#10b981' },
   design:  { border:'#f43f5e', text:'#fda4af', glow:'rgba(244,63,94,0.45)',   line:'#f43f5e' },
@@ -80,7 +80,7 @@ export default function SkillTree() {
   const [tip, setTip]     = useState({ x: 0, y: 0 });
 
   return (
-    <section id="skills" className="py-24 relative z-10">
+    <section id="skill-tree" className="py-24 relative z-10">
 
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 text-center mb-10">
@@ -164,6 +164,7 @@ export default function SkillTree() {
                   <motion.circle
                     cx={n.x} cy={n.y} r={n.r + 8}
                     fill="none" stroke={col.border} strokeWidth="1"
+                    initial={{ opacity:0.2, r:n.r+5 }}
                     animate={{ opacity:[0.2,0.5,0.2], r:[n.r+5, n.r+12, n.r+5] }}
                     transition={{ duration:2.5, repeat:Infinity, ease:'easeInOut' }}
                   />
@@ -171,7 +172,7 @@ export default function SkillTree() {
 
                 {/* Body — colored border and glow always on */}
                 <circle cx={n.x} cy={n.y} r={n.r}
-                  fill="#0f172a"
+                  fill="#16161a"
                   stroke={col.border}
                   strokeWidth={isC ? 2.5 : 2}
                   style={{ filter: `drop-shadow(0 0 ${isC ? 18 : 10}px ${col.glow})` }}

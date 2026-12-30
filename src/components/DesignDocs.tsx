@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Rocket, FileText, Search, X, type LucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useDialog } from '../utils/useDialog';
 
 type DocType = 'Elevator Pitch' | 'GDD' | 'Deconstruct';
 
@@ -63,20 +64,7 @@ const typeStyle: Record<DocType, { badge: string; icon: LucideIcon; iconWrap: st
 
 // ── PDF Viewer Modal ──────────────────────────────────────────────────────────
 const Modal = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => {
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    };
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  useDialog(onClose);
 
   return createPortal(
     <AnimatePresence>
@@ -176,7 +164,7 @@ const DesignDocs = () => {
                     </span>
                   </div>
                   <div className="absolute inset-0 bg-indigo-600/15 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="px-4 py-2 bg-indigo-600 text-white text-xs font-black uppercase tracking-widest">
+                    <span className="px-4 py-2 bg-indigo-600 text-ink text-xs font-black uppercase tracking-widest">
                       Read Doc
                     </span>
                   </div>
