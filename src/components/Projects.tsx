@@ -82,7 +82,7 @@ export const projects = [
     subtitle: 'FAST-PACED ARCADE PLATFORMER WITH CHAINED DOUBLE JUMPS',
     category: 'Precision Platformer',
     badge: 'Shipped' as const,
-    studio: 'G Squad Studios',
+    studio: 'Black Comet Games',
     genre: 'Precision Platformer',
     platform: 'Android / iOS',
     engine: 'Unity',
