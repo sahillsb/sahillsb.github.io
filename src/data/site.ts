@@ -11,5 +11,5 @@ export const LINKS = {
 export const FEATURED = [
   { key: 'faug', image: '/bento/faug.webp' },
   { key: 'hanumanansh', image: '/projects/HanumanAnsh_Logo_wide.jpg' },
-  { key: 'breach', image: '/bento/breach.webp' },   // title screen padded so the word isn't cropped
+  { key: 'breach', image: '/bento/breach.webp' },
 ];
