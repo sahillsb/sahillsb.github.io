@@ -5,12 +5,11 @@ import { useDialog } from '../utils/useDialog';
 
 interface Props {
   label: string;
-  narrow?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-const Overlay = ({ label, narrow, onClose, children }: Props) => {
+const Overlay = ({ label, onClose, children }: Props) => {
   useDialog(onClose);
   const closeRef = useRef<HTMLButtonElement>(null);
   // Read during the first render, before the page behind becomes inert.
@@ -24,7 +23,7 @@ const Overlay = ({ label, narrow, onClose, children }: Props) => {
   return createPortal(
     <div className="overlay" role="dialog" aria-modal="true" aria-label={label}>
       <div className="overlay__backdrop" onClick={onClose} />
-      <div className={narrow ? 'overlay__panel overlay__panel--narrow' : 'overlay__panel'}>
+      <div className="overlay__panel">
         <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="overlay__close">
           <X size={18} />
         </button>

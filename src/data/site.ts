@@ -7,22 +7,9 @@ export const LINKS = {
   resume: '/resume.pdf',
 };
 
-export interface FeaturedProject {
-  /** Also the pop-up link (#slug) and the image name (/bento/slug.webp). */
-  slug: string;
-  title: string;
-  genres: string[];
-  description?: string;
-}
-
-// Images are concept art. Replace public/bento/<slug>.webp with real screenshots when ready.
-export const FEATURED: FeaturedProject[] = [
-  {
-    slug: 'hue-havoc',
-    title: 'Hue Havoc',
-    genres: ['3D', 'Action', 'Defense'],
-    description: 'A 3D tower defense with colour-based combat.',
-  },
-  { slug: 'pipe-foundry', title: 'Pipe Foundry', genres: ['Puzzle', 'Routing'] },
-  { slug: 'colour-overlap', title: 'Colour Overlap', genres: ['Puzzle', 'Colour Mix'] },
+// The three projects on the home grid. Keys match src/components/Projects.tsx, and #key opens each one.
+export const FEATURED = [
+  { key: 'faug', image: '/bento/faug.webp' },
+  { key: 'hanumanansh', image: '/projects/HanumanAnsh_Logo_wide.jpg' },
+  { key: 'breach', image: '/bento/breach.webp' },   // title screen padded so the word isn't cropped
 ];

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { FEATURED } from '../../data/site';
+import { projects } from '../Projects';
 import { CardTitle, MoreLink } from './parts';
 
 const WorkCard = () => (
@@ -13,20 +14,23 @@ const WorkCard = () => (
     </div>
 
     <ul className="work__list">
-      {FEATURED.map(project => (
-        <li key={project.slug}>
-          <a href={`#${project.slug}`} className="project">
-            <span className="project__image">
-              <img src={`/bento/${project.slug}.webp`} alt="" width={243} height={218} />
-            </span>
-            <span className="project__body">
-              <span className="project__title">{project.title}</span>
-              <span className="project__genres">{project.genres.join(' • ')}</span>
-              <ArrowUpRight aria-hidden />
-            </span>
-          </a>
-        </li>
-      ))}
+      {FEATURED.map(({ key, image }) => {
+        const project = projects.find(p => p.key === key)!;
+        return (
+          <li key={key}>
+            <a href={`#${key}`} className="project">
+              <span className="project__image">
+                <img src={image} alt="" width={243} height={218} />
+              </span>
+              <span className="project__body">
+                <span className="project__title">{project.title.split(':')[0]}</span>
+                <span className="project__genres">{project.category}</span>
+                <ArrowUpRight aria-hidden />
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </section>
 );

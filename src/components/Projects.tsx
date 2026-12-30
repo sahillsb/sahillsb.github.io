@@ -1,10 +1,10 @@
-import { useState, useEffect, type SyntheticEvent } from 'react';
+import { useState, useEffect, useRef, type SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Play, Lock, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDialog } from '../utils/useDialog';
 
-const projects = [
+export const projects = [
   // ── Professional ─────────────────────────────────────────────────────────
   {
     key: 'faug',
@@ -180,6 +180,66 @@ const projects = [
     fallback: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=1000',
   },
   // ── Self / Personal ───────────────────────────────────────────────────────
+  {
+    key: 'huehavoc',
+    title: 'Hue Havoc',
+    subtitle: '3D TOWER DEFENSE WITH COLOUR-BASED COMBAT',
+    category: 'Tower Defense',
+    badge: 'In Dev' as const,
+    studio: '',
+    genre: '3D / Action / Defense',
+    platform: '',
+    engine: '',
+    description: 'A 3D tower defense with colour-based combat. Currently in development. The image is concept art.',
+    highlights: [],
+    contributions: [],
+    features: [],
+    tags: [],
+    playUrl: '',
+    caseStudy: '',
+    images: ['hue-havoc.webp'],
+    fallback: '',
+  },
+  {
+    key: 'pipefoundry',
+    title: 'Pipe Foundry',
+    subtitle: 'PUZZLE • ROUTING',
+    category: 'Puzzle',
+    badge: 'In Dev' as const,
+    studio: '',
+    genre: 'Puzzle / Routing',
+    platform: '',
+    engine: '',
+    description: 'Currently in development. The image is concept art.',
+    highlights: [],
+    contributions: [],
+    features: [],
+    tags: [],
+    playUrl: '',
+    caseStudy: '',
+    images: ['pipe-foundry.webp'],
+    fallback: '',
+  },
+  {
+    key: 'colouroverlap',
+    title: 'Colour Overlap',
+    subtitle: 'PUZZLE • COLOUR MIX',
+    category: 'Puzzle',
+    badge: 'In Dev' as const,
+    studio: '',
+    genre: 'Puzzle / Colour Mix',
+    platform: '',
+    engine: '',
+    description: 'Currently in development. The image is concept art.',
+    highlights: [],
+    contributions: [],
+    features: [],
+    tags: [],
+    playUrl: '',
+    caseStudy: '',
+    images: ['colour-overlap.webp'],
+    fallback: '',
+  },
   {
     key: 'rapid',
     title: 'Rapid',
@@ -388,7 +448,7 @@ const projects = [
   },
 ];
 
-type Project = typeof projects[0];
+export type Project = typeof projects[0];
 
 const isActive = (url: string) => url.trim() !== '';
 
@@ -435,8 +495,18 @@ const Bullet = ({ text }: { text: string }) => (
 );
 
 // ── Gallery Modal ─────────────────────────────────────────────────────────────
-const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
+export const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
   const [fsIdx, setFsIdx] = useState<number | null>(null);
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Read during the first render, before the page behind becomes inert.
+  const [opener] = useState(() => document.activeElement as HTMLElement | null);
+
+  useEffect(() => {
+    // there is one Close button per layout; focus() does nothing on the hidden one
+    panelRef.current?.querySelectorAll<HTMLElement>('[aria-label="Close"]').forEach(b => b.focus());
+    return () => opener?.focus();
+  }, [opener]);
 
   const imgs = project.images.length > 0
     ? project.images.map(f => `/projects/${f}`)
@@ -476,6 +546,10 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
         >
           <div className="flex justify-center min-h-full items-start pt-20 pb-10 px-4">
             <motion.div
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={project.title}
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -506,7 +580,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                     </p>
                   </div>
                   {/* Close — mobile only */}
-                  <button type="button" onClick={onClose}
+                  <button type="button" onClick={onClose} aria-label="Close"
                     className="md:hidden absolute top-4 right-4 w-9 h-9 bg-black/60 border border-slate-600 rounded-full flex items-center justify-center text-white z-10">
                     <X size={15} />
                   </button>
@@ -579,14 +653,14 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                     </section>
                   )}
 
-                  <section>
+                  {project.tags.length > 0 && <section>
                     <h3 className="text-[10px] font-black uppercase text-slate-500 tracking-wider mb-3">Tools & Tech</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.map(t => (
                         <span key={t} className="px-2 py-1 bg-slate-800 text-slate-300 text-[9px] uppercase font-bold rounded-sm border border-slate-700">{t}</span>
                       ))}
                     </div>
-                  </section>
+                  </section>}
 
                   {/* Mobile-only image gallery (hidden on desktop — desktop uses right column) */}
                   {imgs.length > 1 && (
@@ -633,6 +707,7 @@ const Modal = ({ project, onClose }: { project: Project; onClose: () => void }) 
                   <button
                     type="button"
                     onClick={onClose}
+                    aria-label="Close"
                     className="w-9 h-9 bg-black/60 border border-slate-600 rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors"
                   >
                     <X size={15} />
@@ -816,7 +891,7 @@ const Projects = () => {
         </div>
       </div>
 
-      {modal && <Modal project={modal} onClose={() => setModal(null)} />}
+      {modal && <ProjectModal project={modal} onClose={() => setModal(null)} />}
     </section>
   );
 };
