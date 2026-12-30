@@ -106,7 +106,7 @@ const projects = [
       'Precision platforming gameplay',
     ],
     tags: ['Unity', 'Precision Platformer', 'Glitch Aesthetic'],
-    playUrl: 'https://play.google.com/store/apps/details?id=com.GSquadStudio.Breach&pcampaignid=web_share',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.BlackCometGames.Breach&pcampaignid=web_share',
     caseStudy: '',
     images: ['breach_1.png', 'breach_2.jpg', 'breach_3.jpg', 'breach_4.jpg', 'breach_5.jpg', 'breach_6.jpg', 'breach_7.mp4'],
     fallback: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000',
