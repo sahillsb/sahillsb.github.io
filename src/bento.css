@@ -290,8 +290,8 @@
 .skill svg { width: calc(var(--u) * 27); height: calc(var(--u) * 27); color: var(--color-neon); stroke-width: 2.4; }
 
 /* ── Experience ─────────────────────────────────────────────────────── */
-.experience, .building { justify-content: center; padding: calc(var(--u) * 14) calc(var(--u) * 19) calc(var(--u) * 14) calc(var(--u) * 27); }
-.experience .card-title, .building .card-title { font-size: max(16px, calc(var(--u) * 24)); }
+.experience, .docs { justify-content: center; padding: calc(var(--u) * 14) calc(var(--u) * 19) calc(var(--u) * 14) calc(var(--u) * 27); }
+.experience .card-title, .docs .card-title { font-size: max(16px, calc(var(--u) * 24)); }
 .experience__row { position: relative; z-index: 1; display: flex; align-items: center; gap: calc(var(--u) * 18); margin-top: calc(var(--u) * 5); }
 .experience__years {
   color: var(--color-neon);
@@ -304,35 +304,23 @@
 .experience__what { position: relative; z-index: 1; margin-top: calc(var(--u) * 5); font-size: max(12px, calc(var(--u) * 19)); }
 .experience__art { position: absolute; right: 0; bottom: 0; width: auto; height: min(86%, calc(var(--u) * 118)); mask-image: linear-gradient(90deg, transparent, #000 30%); }
 
-/* ── Currently building ─────────────────────────────────────────────── */
-.building__link { display: flex; align-items: center; gap: calc(var(--u) * 22); margin-top: calc(var(--u) * 12); }
-.building__link img {
-  flex: none;
-  width: max(56px, calc(var(--u) * 91));
-  aspect-ratio: 91 / 86;
-  object-fit: cover;
+/* ── Design docs ────────────────────────────────────────────────────── */
+.docs__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.docs__list { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8) calc(var(--u) * 9); margin-top: calc(var(--u) * 13); }
+.docs__list button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 7);
+  height: max(40px, calc(var(--u) * 36));
+  padding-inline: calc(var(--u) * 12);
   border: 1px solid var(--line);
-  border-radius: calc(var(--u) * 14);
-  transition: transform .25s;
+  border-radius: 999px;
+  font-size: max(11.5px, calc(var(--u) * 15.5));
+  white-space: nowrap;
+  transition: border-color .2s, transform .2s;
 }
-.building__link:hover img { transform: scale(1.06); }
-.building__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.building__name { font-size: max(15px, calc(var(--u) * 24)); font-weight: 900; line-height: 1.25; text-transform: uppercase; }
-.building__about span { white-space: nowrap; }
-.building__about { max-width: 14.5em; font-size: max(12px, calc(var(--u) * 17)); line-height: 1.35; }
-.building__go {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: max(36px, calc(var(--u) * 43));
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--color-neon);
-  transition: background-color .2s, color .2s, border-color .2s;
-}
-.building__go svg { width: 55%; }
-.building__link:hover .building__go { background: var(--color-neon); border-color: var(--color-neon); color: var(--color-ink); }
+.docs__list button:hover { border-color: var(--color-neon); transform: translateY(-2px); }
+.docs__list svg { flex: none; width: 1.15em; height: 1.15em; color: var(--color-neon); }
 
 /* ── Connect ────────────────────────────────────────────────────────── */
 .connect { padding: calc(var(--u) * 20) calc(var(--u) * 22) calc(var(--u) * 34); }
@@ -419,17 +407,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       'hero       hero'
+      'docs       docs'
       'work       work'
       'about      skills'
-      'experience connect'
-      'building   connect';
+      'experience connect';
   }
   .hero { grid-area: hero; min-height: 380px; padding-bottom: 28px; background: linear-gradient(90deg, #111116 0%, #11121a 32%, #172949 60%, #1d4d8c 100%); }
   .work { grid-area: work; }
   .about { grid-area: about; }
   .skills { grid-area: skills; }
   .experience { grid-area: experience; }
-  .building { grid-area: building; }
+  .docs { grid-area: docs; padding-block: 18px 20px; }
   .connect { grid-area: connect; }
 
   .hero__art {
@@ -473,11 +461,11 @@
     flex: 1;
     min-height: 0;
     grid-template-columns: 348fr 410fr 472fr 317fr;
-    grid-template-rows: 416fr 138fr 169fr;
+    grid-template-rows: 400fr 185fr 138fr;
     grid-template-areas:
       'hero  hero   work       work'
-      'about skills experience connect'
-      'about skills building   connect';
+      'about skills docs       connect'
+      'about skills experience connect';
   }
   .hero { min-height: 0; padding-bottom: 0; }
   .resume-button { min-height: 38px; height: calc(var(--u) * 59); }
@@ -491,6 +479,9 @@
   .about__art { min-height: 0; object-fit: cover; object-position: top; }
   .more-link { min-height: 25px; padding-block: calc(var(--u) * 4); }
   .experience__row .more-link { padding-block: calc(var(--u) * 3); min-height: 24px; }
+  .docs { padding-block: calc(var(--u) * 8); }
+  .docs__list { margin-top: calc(var(--u) * 10); }
+  .docs__list button { height: max(24px, calc(var(--u) * 34)); }
   .connect__list a { height: max(34px, calc(var(--u) * 53)); }
   .bento-footer { flex: none; height: calc(var(--u) * 85); min-height: 0; letter-spacing: .2em; }
 }

@@ -4,9 +4,9 @@ import { Rocket, FileText, Search, X, type LucideIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDialog } from '../utils/useDialog';
 
-type DocType = 'Elevator Pitch' | 'GDD' | 'Deconstruct';
+export type DocType = 'Elevator Pitch' | 'GDD' | 'Deconstruct';
 
-const docs = [
+export const docs = [
   {
     key: 'ascenddefend',
     title: 'Ascend & Defend',
@@ -54,16 +54,16 @@ const docs = [
   },
 ];
 
-type Doc = typeof docs[0];
+export type Doc = typeof docs[0];
 
-const typeStyle: Record<DocType, { badge: string; icon: LucideIcon; iconWrap: string }> = {
+export const typeStyle: Record<DocType, { badge: string; icon: LucideIcon; iconWrap: string }> = {
   'Elevator Pitch': { badge: 'bg-purple-500/15 text-purple-400 border-purple-500/40', icon: Rocket,   iconWrap: 'text-purple-400' },
   GDD:              { badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/40',       icon: FileText, iconWrap: 'text-cyan-400' },
   Deconstruct:      { badge: 'bg-amber-500/15 text-amber-400 border-amber-500/40',    icon: Search,   iconWrap: 'text-amber-400' },
 };
 
 // ── PDF Viewer Modal ──────────────────────────────────────────────────────────
-const Modal = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => {
+export const DocViewer = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => {
   useDialog(onClose);
 
   return createPortal(
@@ -82,6 +82,9 @@ const Modal = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => {
           exit={{ opacity: 0, scale: 0.96, y: 10 }}
           transition={{ duration: 0.2 }}
           onClick={e => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={doc.title}
           className="bg-[#0f0f0f] border border-slate-800 rounded-sm w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col"
           style={{ height: '90vh' }}
         >
@@ -99,7 +102,7 @@ const Modal = ({ doc, onClose }: { doc: Doc; onClose: () => void }) => {
               </p>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
-              <button type="button" onClick={onClose}
+              <button type="button" onClick={onClose} aria-label="Close" autoFocus
                 className="w-9 h-9 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-full flex items-center justify-center text-white transition-colors">
                 <X size={15} />
               </button>
@@ -191,7 +194,7 @@ const DesignDocs = () => {
         </div>
       </div>
 
-      {modal && <Modal doc={modal} onClose={() => setModal(null)} />}
+      {modal && <DocViewer doc={modal} onClose={() => setModal(null)} />}
     </section>
   );
 };

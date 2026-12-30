@@ -1,7 +1,8 @@
 // The bottom row of the home grid.
-import { type SVGProps } from 'react';
+import { useRef, useState, type SVGProps } from 'react';
 import { ArrowRight, Box, Code2, Layers, Mail, Play, Send, Settings, Users } from 'lucide-react';
 import { LINKS } from '../../data/site';
+import { docs, typeStyle, DocViewer, type Doc } from '../DesignDocs';
 import { GithubIcon } from '../icons';
 import { CardTitle, MoreLink } from './parts';
 
@@ -70,19 +71,45 @@ export const ExperienceCard = () => (
   </section>
 );
 
-export const BuildingCard = () => (
-  <section id="building" className="card building" aria-labelledby="building-title">
-    <CardTitle id="building-title">Currently Building</CardTitle>
-    <a href="#hue-havoc" className="building__link">
-      <img src="/bento/hue-havoc-icon.webp" alt="" width={90} height={85} />
-      <span className="building__text">
-        <span className="building__name">Hue Havoc</span>
-        <span className="building__about">A 3D tower defense with <span>colour-based</span> combat.</span>
-      </span>
-      <span className="building__go"><ArrowRight aria-hidden /></span>
-    </a>
-  </section>
-);
+// Design documents open straight from the home grid.
+export const DocsCard = () => {
+  const [open, setOpen] = useState<Doc | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const close = () => {
+    setOpen(null);
+    opener.current?.focus();
+  };
+
+  return (
+    <section id="docs" className="card docs" aria-labelledby="docs-title">
+      <div className="docs__head">
+        <CardTitle id="docs-title">Design Docs</CardTitle>
+        <MoreLink href="#design-docs" label="View all design documents">View all</MoreLink>
+      </div>
+      <ul className="docs__list">
+        {docs.map(doc => {
+          const Icon = typeStyle[doc.type].icon;
+          return (
+            <li key={doc.key}>
+              <button
+                type="button"
+                title={`${doc.type}: ${doc.title}`}
+                onClick={e => {
+                  opener.current = e.currentTarget;
+                  setOpen(doc);
+                }}
+              >
+                <Icon aria-hidden />
+                {doc.title}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {open && <DocViewer doc={open} onClose={close} />}
+    </section>
+  );
+};
 
 const CHANNELS = [
   { label: 'Email', href: `mailto:${LINKS.email}`, Icon: Mail, external: false },

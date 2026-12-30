@@ -8,7 +8,6 @@ const WorkCard = () => (
       <CardTitle id="work-title">Selected Work</CardTitle>
       <div className="card-head__links">
         <MoreLink href="#projects">All projects</MoreLink>
-        <MoreLink href="#design-docs">Design docs</MoreLink>
       </div>
       <p className="work__count">{FEATURED.length} projects</p>
     </div>

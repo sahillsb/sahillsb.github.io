@@ -11,7 +11,7 @@ import Inventory   from './components/Inventory';
 import Header      from './components/bento/Header';
 import HeroCard    from './components/bento/HeroCard';
 import WorkCard    from './components/bento/WorkCard';
-import { AboutCard, SkillsCard, ExperienceCard, BuildingCard, ConnectCard } from './components/bento/InfoCards';
+import { AboutCard, SkillsCard, DocsCard, ExperienceCard, ConnectCard } from './components/bento/InfoCards';
 import { FEATURED, type FeaturedProject } from './data/site';
 
 const ConceptPanel = ({ project }: { project: FeaturedProject }) => (
@@ -62,11 +62,12 @@ function App() {
         <Header />
         <main className="bento-grid">
           <HeroCard />
+          {/* design documents come first: straight after the intro on phones and tablets */}
+          <DocsCard />
           <WorkCard />
           <AboutCard />
           <SkillsCard />
           <ExperienceCard />
-          <BuildingCard />
           <ConnectCard />
         </main>
         <footer className="bento-footer">
