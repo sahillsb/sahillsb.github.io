@@ -108,7 +108,7 @@ export const projects = [
     tags: ['Unity', 'Precision Platformer', 'Glitch Aesthetic'],
     playUrl: 'https://play.google.com/store/apps/details?id=com.BlackCometGames.Breach&pcampaignid=web_share',
     caseStudy: '',
-    images: ['breach_boss.webp', 'breach_jump.webp', 'breach_title.jpg', 'breach_hazards.webp', 'breach_level_a.jpg', 'breach_level_b.jpg', 'breach_7.mp4'],
+    images: ['breach_title.jpg', 'breach_boss.webp', 'breach_jump.webp', 'breach_hazards.webp','breach_level_a.jpg', 'breach_level_b.jpg', 'breach_7.mp4'],
     fallback: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000',
   },
   {
